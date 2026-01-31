@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.git/
+.gitignore
+.env
+data/
+results/
+temp_download_v3/
+*.tgz
+*.zip
