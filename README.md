@@ -35,3 +35,37 @@ This project implements a complete machine learning pipeline for image classific
 
 - `POST /predict`: Upload an image to get a classification.
 - `GET /health`: Check service health.
+
+## Environment Variables
+
+The application uses the following environment variables (defined in `.env`):
+
+- `API_PORT=8000`: Port where the API service runs.
+- `MODEL_PATH=model/image_classifier.pth`: Path to the trained model artifact.
+
+## Example API Usage
+
+**Health check:**
+```bash
+curl http://localhost:8000/health
+```
+
+**Prediction:**
+```bash
+curl -X POST http://localhost:8000/predict -F "file=@sample.jpg"
+```
+
+## Error Handling
+
+- If no file is uploaded, the API returns:
+  ```json
+  {"error": "No file uploaded"}
+  ```
+- If a non-image file is uploaded, the API returns:
+  ```json
+  {"error": "Invalid image file"}
+  ```
+
+## Model Choice
+
+**MobileNetV2** was chosen for its balance between accuracy and efficiency, making it suitable for deployment in a containerized REST API. It offers a lightweight architecture ideal for inference on CPU-limited environments while maintaining competitive accuracy on ImageNet-derived datasets.
